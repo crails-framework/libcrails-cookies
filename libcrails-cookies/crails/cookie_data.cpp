@@ -40,11 +40,13 @@ string CookieData::serialize(void)
   return ("");
 }
 
-void CookieData::unserialize(const string& str)
+bool CookieData::unserialize(const string& str)
 {
+  bool loaded = false;
+
   try
   {
-    parse_cookie_values(str, [this](const string& key, const string& val) -> bool
+    parse_cookie_values(str, [this, &loaded](const string& key, const string& val) -> bool
     {
       if (key == "crails")
       {
@@ -55,6 +57,7 @@ void CookieData::unserialize(const string& str)
         }
         else
           this->from_json(val);
+        loaded = true;
         return false;
       }
       return true;
@@ -63,4 +66,5 @@ void CookieData::unserialize(const string& str)
   catch (const std::exception&)
   {
   }
+  return loaded;
 }

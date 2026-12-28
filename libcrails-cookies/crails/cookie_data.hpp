@@ -11,7 +11,7 @@ namespace Crails
     CookieData(const std::string& password, const std::string& salt);
     CookieData();
 
-    void        unserialize(const std::string&);
+    bool        unserialize(const std::string&);
     std::string serialize(void);
 
     const std::string& password;

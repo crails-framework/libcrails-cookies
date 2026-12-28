@@ -21,6 +21,7 @@ namespace Crails
 
   private:
     CookieData cookies;
+    bool       loaded = false;
   };
 }
 
