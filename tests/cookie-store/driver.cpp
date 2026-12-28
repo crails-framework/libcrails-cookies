@@ -66,5 +66,18 @@ int main()
   assert(run_request("crails=unreadable", nothing) == "");
   assert(run_request("other=1", nothing) == "");
 
+  // Cookies set by others on the same response are kept
+  {
+    HttpRequest request;
+    auto        connection = make_shared<Connection>(Server::singleton::require(), request);
+    auto        context    = make_shared<Context>(Server::singleton::require(), *connection);
+    CookieStore store(password, salt);
+
+    context->response.add_header(HttpHeader::set_cookie, "other=1");
+    store.to_data()["user"] = 1;
+    store.finalize(context->response);
+    assert(context->response.get_raw_response().count(HttpHeader::set_cookie) == 2);
+  }
+
   return 0;
 }

@@ -19,9 +19,9 @@ void CookieStore::load(const HttpRequest& request)
 void CookieStore::finalize(BuildingResponse& response)
 {
   if (cookies.as_data().count() > 0)
-    response.set_header(HttpHeader::set_cookie, cookies.serialize());
+    response.add_header(HttpHeader::set_cookie, cookies.serialize());
   else if (loaded) // the session was emptied: never expire a cookie we have not read
-    response.set_header(HttpHeader::set_cookie, "crails=;path=/;Max-Age=0");
+    response.add_header(HttpHeader::set_cookie, "crails=;path=/;Max-Age=0");
 }
 
 Data CookieStore::to_data(void)
